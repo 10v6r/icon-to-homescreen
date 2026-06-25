@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Установка на Экран</title>
+    
+    <!-- Подключение стилей -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Подключение манифеста (обязательно для PWA) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4A90E2">
+    
+    <!-- Настройки для iOS (Apple) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="HeroApp">
+    <link rel="apple-touch-icon" href="icon.svg">
+    
+    <!-- Подключение шрифтов (для современного дизайна) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Главный Hero блок -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Будьте ближе к нам</h1>
+            <p class="hero-subtitle">В один клик добавьте наше приложение на экран вашего телефона или компьютера, чтобы всегда иметь быстрый и удобный доступ.</p>
+            <button id="installBtn" class="hero-btn">
+                <span>Добавить на рабочий стол</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 4V16M12 16L8 12M12 16L16 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M4 20H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+
+            <!-- Блок для управления уведомлениями -->
+            <div class="notifications-panel">
+                <button id="notifyPermissionBtn" class="hero-btn secondary-btn">
+                    <span>🔔 Включить уведомления</span>
+                </button>
+                
+                <div id="notifyActions" class="notify-actions hidden">
+                    <button id="testNotifyBtn1" class="hero-btn small-btn">Сообщение 1</button>
+                    <button id="testNotifyBtn2" class="hero-btn small-btn">Сообщение 2</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UI Счетчик уведомлений (показывается на всех устройствах) -->
+    <div id="globalBadge" class="global-notification-icon" style="display: none;">
+        🔔 Уведомлений: <span id="globalBadgeCount">0</span>
+        <button id="clearBadgeBtn" class="clear-badge-btn">&times;</button>
+    </div>
+
+    <!-- Модальное окно для iOS (так как iOS программно не вызывает окно установки) -->
+    <div id="iosPrompt" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="closeIosPrompt">&times;</button>
+            <h3>Установка на iOS</h3>
+            <p>Чтобы установить приложение на iPhone или iPad:</p>
+            <ol>
+                <li>Нажмите на иконку <b>Поделиться</b> <svg style="display:inline; vertical-align:middle; width:20px; height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg> в нижней части экрана Safari.</li>
+                <li>Прокрутите вниз и выберите пункт <b>«На экран "Домой"»</b> (Add to Home Screen).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Основной скрипт логики PWA и Web Push -->
+    <script src="app.js"></script>
+</body>
+</html>

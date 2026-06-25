@@ -1,0 +1,17 @@
+{
+  "name": "Hero PWA App",
+  "short_name": "HeroApp",
+  "description": "Пример PWA приложения с кнопкой установки на все устройства",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#4A90E2",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
